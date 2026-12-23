@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useRef } from "react";
+import { Signature } from "@/components/signature";
 import type { Locale } from "@/lib/i18n/config";
 
 const EASTER_EGG_CLICKS = 5;
@@ -40,14 +40,7 @@ export function LogoMark({ alt, locale }: LogoMarkProps) {
       className="relative block h-16 w-[150px] shrink-0 cursor-pointer border-0 bg-transparent p-0"
       aria-label={alt}
     >
-      <Image
-        src="/logo.svg"
-        alt=""
-        width={150}
-        height={64}
-        className="h-16 w-[150px] object-contain object-left object-bottom dark:invert"
-        preload
-      />
+      <Signature className="block h-16 w-[150px] text-[#171717] dark:text-[#e8e8e8]" />
     </button>
   );
 }

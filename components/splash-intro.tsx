@@ -1,27 +1,43 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Signature } from "@/components/signature";
 
-const DRAW_MS = 2200;
-const HOLD_MS = 500;
-const MOVE_MS = 950;
-const SETTLE_MS = 600;
-const REVEAL_MS = 850;
+// The drawing itself (about 1.2 s) is timed in CSS, see .signature__word/__bar.
+const MOVE_MS = 600;
+// The content starts rising while the signature is still on its way.
+const CONTENT_DELAY_MS = 300;
 
-type Phase = "draw" | "move" | "settle" | "reveal" | "done";
+// Switching language remounts <html> without its classes, so remember here that
+// the intro is over instead of playing it again.
+let introOver = false;
+
+type Phase = "draw" | "moving" | "fading" | "done";
 
 export function SplashIntro() {
   const [phase, setPhase] = useState<Phase>("draw");
   const [moveStyle, setMoveStyle] = useState<CSSProperties>();
   const signatureRef = useRef<HTMLDivElement>(null);
+  const stopRef = useRef<(() => void) | null>(null);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
+  // Reveals the page. Used at the end of the sequence and to skip it.
+  const finish = useCallback(() => {
+    stopRef.current?.();
+    introOver = true;
+    const root = document.documentElement;
+    root.classList.add("content-in");
+    root.classList.remove("splash-playing");
+    setPhase("done");
+  }, []);
 
-    // If the inline script already gated us (skip class on <html>), bail.
-    // The overlay is already hidden by CSS (html.splash-skip .splash-intro),
-    // so there's no state to change — just don't start the sequence.
-    if (document.documentElement.classList.contains("splash-skip")) {
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+
+    // The inline script (or an earlier page) already skipped us. CSS hides the
+    // overlay, so there's no state to change: just don't start the sequence.
+    if (introOver || root.classList.contains("splash-skip")) {
+      introOver = true;
+      root.classList.add("splash-skip", "content-in");
       return;
     }
 
@@ -32,77 +48,72 @@ export function SplashIntro() {
     }
 
     // Hide the real logo while the splash plays so we never show two
-    // signatures at once. It is revealed on the same frame the splash
-    // unmounts — the splash copy has landed exactly on its slot by then.
-    const root = document.documentElement;
+    // signatures at once.
     root.classList.add("splash-playing");
 
-    // 1) draw + hold, then glide the signature onto the real logo's slot —
-    //    all over a clean white field (content stays hidden).
-    const moveTimer = window.setTimeout(() => {
-      const signature = signatureRef.current;
-      const target = document.querySelector<HTMLElement>("[data-logo-mark]");
-      if (signature && target) {
-        const from = signature.getBoundingClientRect();
-        const to = target.getBoundingClientRect();
-        if (from.width > 0 && to.width > 0) {
-          const scale = to.width / from.width;
-          const dx = to.left - from.left;
-          const dy = to.top - from.top;
-          setMoveStyle({
-            transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
-          });
-        }
+    let stopped = false;
+    const timers: number[] = [];
+    const listeners = new AbortController();
+    const stop = () => {
+      stopped = true;
+      timers.forEach(window.clearTimeout);
+      listeners.abort();
+    };
+    stopRef.current = stop;
+
+    const move = () => {
+      if (stopped) return;
+      const from = signatureRef.current?.getBoundingClientRect();
+      const to = document
+        .querySelector<HTMLElement>("[data-logo-mark]")
+        ?.getBoundingClientRect();
+      if (from?.width && to?.width) {
+        const scale = to.width / from.width;
+        setMoveStyle({
+          transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})`,
+        });
+        setPhase("moving");
+      } else {
+        setPhase("fading");
       }
-      setPhase("move");
-    }, DRAW_MS + HOLD_MS);
+      timers.push(
+        window.setTimeout(() => root.classList.add("content-in"), CONTENT_DELAY_MS),
+        window.setTimeout(finish, MOVE_MS),
+      );
+    };
 
-    // 2) it has arrived — hold it parked on the white field for a clear beat
-    //    so the logo reads as "settled in place" before anything else moves.
-    const settleTimer = window.setTimeout(() => {
-      setPhase("settle");
-    }, DRAW_MS + HOLD_MS + MOVE_MS);
+    // Wait for the drawing itself rather than a timer: it starts at first
+    // paint, which can be well before hydration.
+    const drawings = signatureRef.current?.getAnimations({ subtree: true }) ?? [];
+    Promise.allSettled(drawings.map((drawing) => drawing.finished)).then(move);
 
-    // 3) only now fade the white away and let the content rise in.
-    const revealTimer = window.setTimeout(() => {
-      root.classList.add("content-in");
-      setPhase("reveal");
-    }, DRAW_MS + HOLD_MS + MOVE_MS + SETTLE_MS);
-
-    // 4) hand off to the real logo and unmount.
-    const doneTimer = window.setTimeout(() => {
-      root.classList.remove("splash-playing");
-      setPhase("done");
-    }, DRAW_MS + HOLD_MS + MOVE_MS + SETTLE_MS + REVEAL_MS);
+    // Scrolling or pressing a key skips the intro (a tap is handled by onClick).
+    const options = { passive: true, signal: listeners.signal };
+    window.addEventListener("wheel", finish, options);
+    window.addEventListener("touchmove", finish, options);
+    window.addEventListener("keydown", finish, options);
 
     return () => {
-      window.clearTimeout(moveTimer);
-      window.clearTimeout(settleTimer);
-      window.clearTimeout(revealTimer);
-      window.clearTimeout(doneTimer);
+      stop();
       root.classList.remove("splash-playing");
     };
-  }, []);
+  }, [finish]);
 
   if (phase === "done") return null;
 
-  const moved = phase === "move" || phase === "settle" || phase === "reveal";
-
   const className = [
     "splash-intro",
-    moved ? "splash-intro--moved" : "",
-    phase === "reveal" ? "splash-intro--reveal" : "",
+    phase !== "draw" ? "splash-intro--moving" : "",
+    phase === "fading" ? "splash-intro--fading" : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className={className} aria-hidden="true">
-      <div
-        ref={signatureRef}
-        className="splash-intro__signature"
-        style={moveStyle}
-      />
+    <div className={className} aria-hidden="true" onClick={finish}>
+      <div ref={signatureRef} className="splash-intro__signature" style={moveStyle}>
+        <Signature />
+      </div>
     </div>
   );
 }

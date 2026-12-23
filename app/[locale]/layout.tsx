@@ -9,10 +9,10 @@ import { buildPersonJsonLd } from "@/lib/seo/json-ld";
 import { SplashIntro } from "@/components/splash-intro";
 import "../globals.css";
 
-// When the splash is skipped (repeat visit or no storage), reveal the content
-// straight away. On a first visit the SplashIntro component adds `content-in`
-// itself once the signature has settled.
-const splashSkipScript = `try{if(sessionStorage.getItem('splash-shown'))document.documentElement.classList.add('splash-skip','content-in')}catch(e){document.documentElement.classList.add('content-in')}`;
+// When the splash is skipped (repeat visit, reduced motion or no storage), reveal
+// the content straight away. On a first visit the SplashIntro component adds `content-in`
+// itself as the signature glides to its slot.
+const splashSkipScript = `try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('splash-shown'))document.documentElement.classList.add('splash-skip','content-in')}catch(e){document.documentElement.classList.add('content-in')}`;
 
 const inter = Inter({
   subsets: ["latin"],
@@ -93,7 +93,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: splashSkipScript }} />
         <noscript>
           {/* Without JS, never leave the content hidden. */}
-          <style>{`.reveal-item{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+          <style>{`.reveal-item{opacity:1!important;transform:none!important;filter:none!important}.splash-intro{display:none}`}</style>
         </noscript>
       </head>
       <body
