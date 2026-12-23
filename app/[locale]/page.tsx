@@ -35,16 +35,16 @@ export default async function Home({
         <header className="flex flex-col gap-2.5">
           <LogoMark alt={t.home.logoAlt} locale={typedLocale} />
           <h1
-            className="reveal-item text-base font-medium tracking-[-0.05em] text-black dark:text-white"
+            className="reveal-item font-serif text-2xl font-medium leading-tight tracking-[-0.01em] text-black dark:text-white"
             style={enterDelay(0)}
           >
             {t.home.name}
           </h1>
           <p
-            className="reveal-item text-base tracking-[-0.05em] text-black/60 dark:text-white/60"
+            className="reveal-item font-serif text-[17px] text-black/60 dark:text-white/60"
             style={enterDelay(50)}
           >
-            <RichText text={t.home.location} locale={typedLocale} />
+            {t.home.location}
           </p>
         </header>
 

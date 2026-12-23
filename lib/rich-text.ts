@@ -1,73 +1,20 @@
 import type { Locale } from "@/lib/i18n/config";
 
-export type RichTone = "muted" | "strong";
-
 export type RichToken =
-  | {
-      type: "link";
-      text: string;
-      href: string;
-      external?: boolean;
-      glyph: string;
-    }
-  | {
-      type: "mark";
-      text: string;
-      glyph?: string;
-      tone?: RichTone;
-      script?: boolean;
-    };
+  | { type: "link"; text: string; href: string }
+  | { type: "strong"; text: string };
 
 export type RichPart = { kind: "text"; text: string } | { kind: "token"; token: RichToken };
 
-// Editorial keyword treatment à la Los Feliz Engineering: muted words trailed by
-// a small monochrome dingbat, a couple of strong (highlighted) words, and one in
-// a script italic. Glyphs are unicode so they inherit the text colour.
+// Only two treatments, so each one keeps its meaning: bold for the current role,
+// underline for what can be clicked.
+const dipeeo: RichToken = { type: "link", text: "Dipeeo", href: "https://dipeeo.com/" };
+
 const richTokensByLocale: Record<Locale, RichToken[]> = {
-  en: [
-    { type: "link", text: "Dipeeo", href: "https://dipeeo.com/", external: true, glyph: "☞" },
-    { type: "mark", text: "Product Owner", tone: "strong", glyph: "❖" },
-    { type: "mark", text: "computer science", tone: "muted", glyph: "◎" },
-    { type: "mark", text: "web development", tone: "muted", glyph: "❂" },
-    { type: "mark", text: "developer", tone: "muted", glyph: "✦" },
-    { type: "mark", text: "designer", tone: "muted", glyph: "✎" },
-    { type: "mark", text: "photographer", tone: "muted", glyph: "◉" },
-    { type: "mark", text: "HETIC", tone: "muted", glyph: "✺" },
-    { type: "mark", text: "Paris", script: true },
-  ],
-  fr: [
-    { type: "link", text: "Dipeeo", href: "https://dipeeo.com/", external: true, glyph: "☞" },
-    { type: "mark", text: "Product Owner", tone: "strong", glyph: "❖" },
-    { type: "mark", text: "informatique", tone: "muted", glyph: "◎" },
-    { type: "mark", text: "développement web", tone: "muted", glyph: "❂" },
-    { type: "mark", text: "développeur", tone: "muted", glyph: "✦" },
-    { type: "mark", text: "designer", tone: "muted", glyph: "✎" },
-    { type: "mark", text: "photographe", tone: "muted", glyph: "◉" },
-    { type: "mark", text: "HETIC", tone: "muted", glyph: "✺" },
-    { type: "mark", text: "Paris", script: true },
-  ],
-  ja: [
-    { type: "link", text: "Dipeeo", href: "https://dipeeo.com/", external: true, glyph: "☞" },
-    { type: "mark", text: "プロダクトオーナー", tone: "strong", glyph: "❖" },
-    { type: "mark", text: "コンピュータサイエンス", tone: "muted", glyph: "◎" },
-    { type: "mark", text: "ウェブ開発", tone: "muted", glyph: "❂" },
-    { type: "mark", text: "開発者", tone: "muted", glyph: "✦" },
-    { type: "mark", text: "デザイナー", tone: "muted", glyph: "✎" },
-    { type: "mark", text: "写真家", tone: "muted", glyph: "◉" },
-    { type: "mark", text: "HETIC", tone: "muted", glyph: "✺" },
-    { type: "mark", text: "Paris", script: true },
-  ],
-  zh: [
-    { type: "link", text: "Dipeeo", href: "https://dipeeo.com/", external: true, glyph: "☞" },
-    { type: "mark", text: "产品负责人", tone: "strong", glyph: "❖" },
-    { type: "mark", text: "计算机科学", tone: "muted", glyph: "◎" },
-    { type: "mark", text: "Web 开发", tone: "muted", glyph: "❂" },
-    { type: "mark", text: "开发者", tone: "muted", glyph: "✦" },
-    { type: "mark", text: "设计师", tone: "muted", glyph: "✎" },
-    { type: "mark", text: "摄影师", tone: "muted", glyph: "◉" },
-    { type: "mark", text: "HETIC", tone: "muted", glyph: "✺" },
-    { type: "mark", text: "Paris", script: true },
-  ],
+  en: [dipeeo, { type: "strong", text: "Product Owner" }],
+  fr: [dipeeo, { type: "strong", text: "Product Owner" }],
+  ja: [dipeeo, { type: "strong", text: "プロダクトオーナー" }],
+  zh: [dipeeo, { type: "strong", text: "产品负责人" }],
 };
 
 function escapeRegex(value: string): string {

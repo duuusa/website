@@ -66,10 +66,6 @@
       transform: none !important;
       filter: none !important;
     }
-    .kw__text,
-    .kw__glyph {
-      transition: none !important;
-    }
   }
 }
 
@@ -163,110 +159,8 @@
     opacity: 0;
   }
 
-  /* === Editorial keyword treatment (Los Feliz Engineering inspired) =========
-     Muted words trailed by a small monochrome glyph; a few strong words sit in
-     a soft highlight; one word is set in a script italic. Static by default,
-     with only a gentle darkening on hover. */
   .font-serif {
     font-family: var(--font-serif), Georgia, "Times New Roman", serif;
-  }
-
-  .kw {
-    white-space: nowrap;
-    color: rgba(16, 24, 40, 0.64);
-  }
-  .kw__text {
-    transition: color 260ms ease, background-color 260ms ease;
-  }
-  .kw__glyph {
-    display: inline-block;
-    margin-left: 0.22em;
-    font-size: 0.78em;
-    color: rgba(16, 24, 40, 0.55);
-    vertical-align: 0.04em;
-    transition:
-      color 260ms ease,
-      transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  /* strong: bold, near-black, soft highlight box behind the word */
-  .kw--strong .kw__text {
-    color: #0a0a0a;
-    font-weight: 600;
-    background: rgba(16, 24, 40, 0.06);
-    border-radius: 5px;
-    padding: 0.02em 0.28em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-  .kw--link {
-    cursor: pointer;
-  }
-  .kw--link .kw__text {
-    background: rgba(16, 24, 40, 0.09);
-  }
-
-  /* script: a flourish word set in italic serif */
-  .kw--script {
-    color: rgba(16, 24, 40, 0.64);
-  }
-  .kw--script .kw__text {
-    font-family: var(--font-serif), Georgia, serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 1.06em;
-    letter-spacing: 0.01em;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .kw:hover .kw__text {
-      color: #0a0a0a;
-    }
-    .kw:hover .kw__glyph {
-      color: rgba(16, 24, 40, 0.78);
-      transform: translateY(-1px) rotate(8deg);
-    }
-    .kw--strong:hover .kw__text {
-      background: rgba(16, 24, 40, 0.1);
-    }
-    .kw--link:hover .kw__text {
-      background: rgba(16, 24, 40, 0.14);
-    }
-  }
-
-  /* Dark mode: lift the muted greys onto a dark field and lighten the pills. */
-  @media (prefers-color-scheme: dark) {
-    .kw {
-      color: rgba(232, 232, 234, 0.64);
-    }
-    .kw__glyph {
-      color: rgba(232, 232, 234, 0.55);
-    }
-    .kw--strong .kw__text {
-      color: #f5f5f7;
-      background: rgba(255, 255, 255, 0.1);
-    }
-    .kw--link .kw__text {
-      background: rgba(255, 255, 255, 0.13);
-    }
-    .kw--script {
-      color: rgba(232, 232, 234, 0.64);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .kw:hover .kw__text {
-        color: #ffffff;
-      }
-      .kw:hover .kw__glyph {
-        color: rgba(232, 232, 234, 0.85);
-      }
-      .kw--strong:hover .kw__text {
-        background: rgba(255, 255, 255, 0.16);
-      }
-      .kw--link:hover .kw__text {
-        background: rgba(255, 255, 255, 0.2);
-      }
-    }
   }
 }
 

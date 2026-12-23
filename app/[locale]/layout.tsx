@@ -23,7 +23,6 @@ const inter = Inter({
 const newsreader = Newsreader({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-serif",
 });

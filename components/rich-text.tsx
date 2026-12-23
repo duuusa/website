@@ -23,41 +23,19 @@ export function RichText({ text, locale }: RichTextProps) {
   );
 }
 
-function Glyph({ glyph }: { glyph: string }) {
-  return (
-    <span className="kw__glyph" aria-hidden="true">
-      {glyph}
-    </span>
-  );
-}
-
 function RichTokenView({ token }: { token: RichToken }) {
   if (token.type === "link") {
     return (
       <Link
         href={token.href}
-        target={token.external ? "_blank" : undefined}
-        rel={token.external ? "noreferrer" : undefined}
-        className="kw kw--strong kw--link"
+        target="_blank"
+        rel="noreferrer"
+        className="font-semibold underline decoration-current/40 decoration-1 underline-offset-4 transition-colors hover:decoration-current"
       >
-        <span className="kw__text">{token.text}</span>
-        <Glyph glyph={token.glyph} />
+        {token.text}
       </Link>
     );
   }
 
-  const className = [
-    "kw",
-    token.tone === "strong" ? "kw--strong" : "",
-    token.script ? "kw--script" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  return (
-    <span className={className}>
-      <span className="kw__text">{token.text}</span>
-      {token.glyph ? <Glyph glyph={token.glyph} /> : null}
-    </span>
-  );
+  return <strong className="font-semibold">{token.text}</strong>;
 }
