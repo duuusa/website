@@ -1,62 +1,379 @@
 [
   {
-    "id": "test-photo-portrait",
+    "id": "neige",
+    "kind": "video",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.32,
+        "color": "#66707a"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.27,
+        "color": "#2e3035"
+      }
+    },
+    "focus": "50% 58%",
+    "from": "2026-12-21"
+  },
+  {
+    "id": "fuji-mer",
     "kind": "photo",
-    "width": 2000,
-    "height": 3000,
+    "width": 1449,
+    "height": 2576,
+    "widths": [
+      1080,
+      1449
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.48,
+        "color": "#7d7463"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.46,
+        "color": "#8a7765"
+      }
+    },
+    "focus": "50% 43%",
+    "from": "2026-12-28"
+  },
+  {
+    "id": "shibuya",
+    "kind": "video",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.54,
+        "color": "#453c38"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.56,
+        "color": "#625c4e"
+      }
+    },
+    "focus": "50% 25%",
+    "from": "2027-01-04"
+  },
+  {
+    "id": "ville-nuit",
+    "kind": "photo",
+    "width": 2576,
+    "height": 1449,
     "widths": [
       1080,
       1920,
-      2000
+      2576
     ],
-    "color": "#51575b",
-    "scrim": 0.61,
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.35,
+        "color": "#5b5143"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.37,
+        "color": "#665645"
+      }
+    },
     "focus": "50% 50%",
-    "from": "2026-12-21",
-    "test": true
+    "from": "2027-01-11"
   },
   {
-    "id": "test-photo-paysage",
+    "id": "pecheur",
+    "kind": "video",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.52,
+        "color": "#857a67"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.32,
+        "color": "#4b4647"
+      }
+    },
+    "focus": "50% 55%",
+    "from": "2027-01-18"
+  },
+  {
+    "id": "verre",
     "kind": "photo",
-    "width": 3000,
-    "height": 2000,
+    "width": 1449,
+    "height": 2576,
     "widths": [
       1080,
-      1920,
-      2880
+      1449
     ],
-    "color": "#332527",
-    "scrim": 0.59,
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.41,
+        "color": "#724617"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.4,
+        "color": "#664118"
+      }
+    },
     "focus": "50% 50%",
-    "from": "2026-12-21",
-    "test": true
+    "from": "2027-01-25"
   },
   {
-    "id": "test-video-portrait",
+    "id": "fuji-lac",
     "kind": "video",
-    "width": 1080,
-    "height": 1920,
+    "width": 720,
+    "height": 1280,
     "widths": [
-      1080
+      720
     ],
-    "color": "#25292a",
-    "scrim": 0.6,
-    "focus": "50% 50%",
-    "from": "2026-12-21",
-    "test": true
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.53,
+        "color": "#567291"
+      },
+      "wide": {
+        "text": "dark",
+        "veil": 0.54,
+        "color": "#6e7d8c"
+      }
+    },
+    "focus": "50% 49%",
+    "from": "2027-02-01"
   },
   {
-    "id": "test-video-paysage",
-    "kind": "video",
-    "width": 1920,
-    "height": 1080,
+    "id": "temple",
+    "kind": "photo",
+    "width": 1449,
+    "height": 2576,
     "widths": [
-      1920
+      1080,
+      1449
     ],
-    "color": "#24292b",
-    "scrim": 0.6,
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.34,
+        "color": "#30271b"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.35,
+        "color": "#472d0e"
+      }
+    },
+    "focus": "50% 52%",
+    "from": "2027-02-08"
+  },
+  {
+    "id": "roseaux",
+    "kind": "video",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.38,
+        "color": "#685647"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.35,
+        "color": "#594c40"
+      }
+    },
+    "focus": "50% 28%",
+    "from": "2027-02-15"
+  },
+  {
+    "id": "fuji-route",
+    "kind": "photo",
+    "width": 1230,
+    "height": 2576,
+    "widths": [
+      1080,
+      1230
+    ],
+    "looks": {
+      "phone": {
+        "text": "dark",
+        "veil": 0.56,
+        "color": "#787573"
+      },
+      "wide": {
+        "text": "dark",
+        "veil": 0.47,
+        "color": "#a8887e"
+      }
+    },
     "focus": "50% 50%",
-    "from": "2026-12-21",
-    "test": true
+    "from": "2027-02-22"
+  },
+  {
+    "id": "coucher-soleil",
+    "kind": "video",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ],
+    "looks": {
+      "phone": {
+        "text": "dark",
+        "veil": 0.58,
+        "color": "#82837c"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.46,
+        "color": "#7f7060"
+      }
+    },
+    "focus": "50% 58%",
+    "from": "2027-03-01"
+  },
+  {
+    "id": "skytree",
+    "kind": "photo",
+    "width": 1449,
+    "height": 2576,
+    "widths": [
+      1080,
+      1449
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.41,
+        "color": "#48443f"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.35,
+        "color": "#646463"
+      }
+    },
+    "focus": "50% 33%",
+    "from": "2027-03-08"
+  },
+  {
+    "id": "rochers",
+    "kind": "video",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.44,
+        "color": "#3e3f43"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.53,
+        "color": "#4c4f52"
+      }
+    },
+    "focus": "50% 50%",
+    "from": "2027-03-15"
+  },
+  {
+    "id": "kyoto",
+    "kind": "photo",
+    "width": 1449,
+    "height": 2576,
+    "widths": [
+      1080,
+      1449
+    ],
+    "looks": {
+      "phone": {
+        "text": "dark",
+        "veil": 0.55,
+        "color": "#777f81"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.55,
+        "color": "#787d7f"
+      }
+    },
+    "focus": "50% 55%",
+    "from": "2027-03-22"
+  },
+  {
+    "id": "encre",
+    "kind": "video",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      720
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.58,
+        "color": "#373638"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.56,
+        "color": "#39383c"
+      }
+    },
+    "focus": "50% 40%",
+    "from": "2027-03-29"
+  },
+  {
+    "id": "fuji-erable",
+    "kind": "photo",
+    "width": 1449,
+    "height": 2576,
+    "widths": [
+      1080,
+      1449
+    ],
+    "looks": {
+      "phone": {
+        "text": "light",
+        "veil": 0.52,
+        "color": "#403733"
+      },
+      "wide": {
+        "text": "light",
+        "veil": 0.52,
+        "color": "#5c4335"
+      }
+    },
+    "focus": "50% 58%",
+    "from": "2027-04-05"
   }
 ]

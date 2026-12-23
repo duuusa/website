@@ -1,6 +1,11 @@
 import type { CSSProperties } from "react";
 import { BackgroundVideo } from "@/components/background-video";
-import type { Shot } from "@/lib/backgrounds";
+import type { Look, Shot } from "@/lib/backgrounds";
+
+const INK = { light: "#ffffff", dark: "#0b0b0d" };
+
+const look = ({ text, veil, color }: Look) =>
+  `--ink:${INK[text]};--veil:${INK[text === "light" ? "dark" : "light"]};--veil-opacity:${veil};--shot-color:${color}`;
 
 export function Background({ shot }: { shot: Shot }) {
   const src = (width: number) => `/backgrounds/${shot.id}-${width}.webp`;
@@ -11,15 +16,11 @@ export function Background({ shot }: { shot: Shot }) {
   return (
     <div
       className="background"
-      style={
-        {
-          "--shot-color": shot.color,
-          "--shot-scrim": shot.scrim,
-          "--shot-focus": shot.focus,
-        } as CSSProperties
-      }
+      style={{ "--shot-focus": shot.focus } as CSSProperties}
       aria-hidden="true"
     >
+      {/* On the root, so that the intro's signature gets the colour too. */}
+      <style>{`:root{${look(shot.looks.phone)}}@media (min-aspect-ratio:1/1){:root{${look(shot.looks.wide)}}}`}</style>
       {/* eslint-disable-next-line @next/next/no-img-element -- already resized, the optimizer is off */}
       <img
         src={src(shot.widths[0])}

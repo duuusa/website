@@ -1,5 +1,14 @@
 import data from "./shots.json";
 
+export type Look = {
+  /** Text colour that suits what is behind it. */
+  text: "light" | "dark";
+  /** Opacity of the soft veil under the text, just enough to keep it readable. */
+  veil: number;
+  /** Average colour, shown while loading and in the browser bars. */
+  color: string;
+};
+
 export type Shot = {
   id: string;
   kind: "photo" | "video";
@@ -7,10 +16,8 @@ export type Shot = {
   height: number;
   /** Widths of the generated WebP files (a single poster for a video). */
   widths: number[];
-  /** Average colour once darkened: page background while loading, browser bars. */
-  color: string;
-  /** Black overlay that keeps white text readable, measured from the shot. */
-  scrim: number;
+  /** How the text adapts, since phones and wide screens crop differently. */
+  looks: Record<"phone" | "wide", Look>;
   /** CSS object-position, for when the screen crops the shot. */
   focus: string;
   /** Monday (YYYY-MM-DD) of the week the shot is first shown. */

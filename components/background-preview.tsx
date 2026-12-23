@@ -20,8 +20,7 @@ export function BackgroundPreview({ shots, initialId }: { shots: Shot[]; initial
             aria-pressed={candidate.id === shot.id}
             onClick={() => setId(candidate.id)}
           >
-            {candidate.kind === "video" ? "Vidéo" : "Photo"}{" "}
-            {candidate.width > candidate.height ? "paysage" : "portrait"}
+            {candidate.id.replaceAll("-", " ")}
           </button>
         ))}
       </nav>

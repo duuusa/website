@@ -37,7 +37,7 @@ pnpm background clip.mov --from 2027-01-04    # a given week
 pnpm background photo.jpg --focus "50% 30%"   # what to keep in view when cropped
 ```
 
-The script resizes the file, removes its metadata (location included) and measures how much to darken it so the text stays readable. Videos need `ffmpeg`.
+The script resizes the file, removes its metadata (location included) and picks a light or dark text colour from what is behind the text, with a soft veil just strong enough to keep it readable. Videos need `ffmpeg`: they lose their sound, are capped at 60 s, and their end fades into their start so they loop smoothly.
 
 Outside production, buttons at the bottom of the page switch between shots. Shots marked `test` never show in production.
 

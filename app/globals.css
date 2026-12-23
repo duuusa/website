@@ -1,16 +1,8 @@
 @import "tailwindcss";
 
-/* Over a weekly shot (data-photo) the dark palette applies whatever the system
-   theme, and `photo:` adjusts what still needs it. */
-@custom-variant dark {
-  @media (prefers-color-scheme: dark) {
-    @slot;
-  }
-  &:where([data-photo], [data-photo] *) {
-    @slot;
-  }
-}
-@custom-variant photo (&:where([data-photo], [data-photo] *));
+/* Over a weekly shot, whose text colour (--ink) replaces the light/dark palette.
+   `:is` gives it the specificity to win over `dark:`. */
+@custom-variant photo (&:is([data-photo], [data-photo] *));
 
 @layer base {
   *,
@@ -123,27 +115,6 @@
     object-fit: cover;
     object-position: var(--shot-focus);
   }
-  .background::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgb(0 0 0 / var(--shot-scrim));
-  }
-  /* With room around the text, keep the full strength behind it only and let
-     the shot get its own light back towards the edges. */
-  @media (min-width: 1100px) and (min-height: 700px) {
-    .background::after {
-      background: radial-gradient(
-        1250px 950px at center,
-        rgb(0 0 0 / var(--shot-scrim)) 36%,
-        rgb(0 0 0 / calc(var(--shot-scrim) * 0.93)) 48%,
-        rgb(0 0 0 / calc(var(--shot-scrim) * 0.75)) 66%,
-        rgb(0 0 0 / calc(var(--shot-scrim) * 0.57)) 84%,
-        rgb(0 0 0 / calc(var(--shot-scrim) * 0.5)) 100%
-      );
-    }
-  }
-
   .background-preview {
     position: fixed;
     bottom: calc(12px + env(safe-area-inset-bottom));
@@ -152,6 +123,7 @@
     z-index: 1;
     display: flex;
     width: fit-content;
+    max-width: calc(100vw - 16px);
     margin-inline: auto;
     overflow-x: auto;
     border-radius: 999px;
@@ -228,12 +200,12 @@
     animation-timing-function: ease-out;
   }
 
-  /* The signature lands on the weekly shot: take the logo's light colour. */
+  /* The signature lands on the weekly shot: take the logo's colour. */
   .splash-intro__signature svg {
     transition: color 350ms ease;
   }
   html:has([data-photo]) .splash-intro--moving svg {
-    color: #e8e8e8;
+    color: var(--ink);
   }
 
   html.splash-skip .splash-intro {
@@ -288,5 +260,34 @@
     opacity: 1;
     transform: translateY(0);
     filter: blur(0);
+  }
+}
+
+/* Soft patch under the text only, so the rest of the shot stays untouched. */
+@utility veil {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -56px -72px;
+    border-radius: 80px;
+    background: var(--veil);
+    opacity: 0;
+    filter: blur(36px);
+    transition: opacity 700ms ease;
+  }
+  /* Room for a wider fade, so the patch has no visible outline. */
+  @media (min-width: 900px) {
+    &::before {
+      inset: -120px -170px;
+      border-radius: 200px;
+      filter: blur(80px);
+    }
+  }
+  html.content-in &::before {
+    opacity: var(--veil-opacity);
   }
 }

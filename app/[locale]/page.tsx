@@ -21,7 +21,7 @@ export function generateStaticParams() {
 
 export function generateViewport(): Viewport {
   const shot = pickShot(new Date());
-  return shot ? { themeColor: shot.color, colorScheme: "dark" } : {};
+  return shot ? { themeColor: shot.looks.phone.color } : {};
 }
 
 // Each item rises in once `html.content-in` is set; the delay staggers them.
@@ -43,7 +43,7 @@ export default async function Home({
   return (
     <div
       data-photo={shot ? "" : undefined}
-      className="flex min-h-screen items-center justify-center bg-white px-4 py-10 sm:px-6 dark:bg-[#0b0b0d] photo:bg-transparent"
+      className="flex min-h-screen items-center justify-center bg-white px-4 py-10 overflow-x-clip sm:px-6 dark:bg-[#0b0b0d] photo:bg-transparent"
     >
       {shot && process.env.VERCEL_ENV !== "production" ? (
         <BackgroundPreview shots={shots} initialId={shot.id} />
@@ -52,18 +52,18 @@ export default async function Home({
       ) : null}
       <section
         key={typedLocale}
-        className="flex w-full max-w-[600px] flex-col gap-[25px]"
+        className="flex w-full max-w-[600px] flex-col gap-[25px] photo:veil"
       >
         <header className="flex flex-col gap-2.5">
           <LogoMark alt={t.home.logoAlt} />
           <h1
-            className="reveal-item text-[22px] font-semibold leading-tight tracking-[-0.025em] text-black dark:text-white"
+            className="reveal-item text-[22px] font-semibold leading-tight tracking-[-0.025em] text-black dark:text-white photo:text-(--ink)"
             style={enterDelay(0)}
           >
             {t.home.name}
           </h1>
           <p
-            className="reveal-item text-base tracking-[-0.01em] text-black/60 dark:text-white/60 photo:text-white/85"
+            className="reveal-item text-base tracking-[-0.01em] text-black/60 dark:text-white/60 photo:text-(--ink)/85"
             style={enterDelay(50)}
           >
             {t.home.location}
@@ -74,7 +74,7 @@ export default async function Home({
           {t.home.bio.map((paragraph, index) => (
             <p
               key={paragraph.slice(0, 24)}
-              className="reveal-item text-[17px] leading-[1.7] tracking-[-0.011em] text-[#101828] dark:text-[#e8e8ea] photo:text-white"
+              className="reveal-item text-[17px] leading-[1.7] tracking-[-0.011em] text-[#101828] dark:text-[#e8e8ea] photo:text-(--ink)"
               style={enterDelay(100 + index * 60)}
             >
               <RichText text={paragraph} locale={typedLocale} />
