@@ -136,14 +136,12 @@ function ffmpeg(...args) {
 
 /**
  * For each kind of screen: the text colour ("light" or "dark") that suits what
- * is behind it, how strong the veil under the text must be, and the shot's
- * average colour.
+ * is behind it, and the average colour there.
  */
 async function measure(inputs) {
   const looks = {};
   for (const [name, screen] of Object.entries(SCREENS)) {
-    // How strong a veil each text colour needs: for the worst areas, and on average.
-    const worst = { light: 0, dark: 0 };
+    // How far each text colour is from readable, on average.
     const mean = { light: 0, dark: 0 };
     const sum = [0, 0, 0];
     let count = 0;
@@ -170,25 +168,22 @@ async function measure(inputs) {
         levels.push(0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b));
       }
       count += levels.length;
-      levels.sort((a, b) => a - b);
-      for (const [text, percentile] of [["light", 0.98], ["dark", 0.02]]) {
-        worst[text] = Math.max(worst[text], veilFor(text, levels[Math.floor(levels.length * percentile)]));
-        mean[text] += levels.reduce((total, level) => total + veilFor(text, level), 0) / levels.length;
+      for (const text of ["light", "dark"]) {
+        mean[text] += levels.reduce((total, level) => total + shortfall(text, level), 0) / levels.length;
       }
     }
     // Judged on average, so that a snowy peak doesn't decide for a whole lake.
     const text = mean.light <= mean.dark ? "light" : "dark";
     looks[name] = {
       text,
-      veil: Math.ceil(worst[text] * 100) / 100,
       color: `#${sum.map((total) => Math.round(total / count).toString(16).padStart(2, "0")).join("")}`,
     };
   }
   return looks;
 }
 
-/** Opacity the veil needs, black under light text or white under dark text. */
-function veilFor(text, luminance) {
+/** How much black (or white) it would take to make light (or dark) text readable. */
+function shortfall(text, luminance) {
   const level = toSrgb(luminance);
   const target = toSrgb(TARGET[text]);
   return Math.max(0, text === "light" ? 1 - target / Math.max(level, target) : (target - level) / (1 - level));

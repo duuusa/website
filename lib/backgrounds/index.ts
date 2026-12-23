@@ -1,10 +1,8 @@
 import data from "./shots.json";
 
 export type Look = {
-  /** Text colour that suits what is behind it. */
+  /** Text colour that suits most of what is behind it, until the page adapts it word by word. */
   text: "light" | "dark";
-  /** Opacity of the soft veil under the text, just enough to keep it readable. */
-  veil: number;
   /** Average colour, shown while loading and in the browser bars. */
   color: string;
 };

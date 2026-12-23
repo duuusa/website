@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
+import { AdaptiveInk } from "@/components/adaptive-ink";
 import { BackgroundVideo } from "@/components/background-video";
 import type { Look, Shot } from "@/lib/backgrounds";
 
-const INK = { light: "#ffffff", dark: "#0b0b0d" };
+const INK = { light: "#ffffff", dark: "#000000" };
 
-const look = ({ text, veil, color }: Look) =>
-  `--ink:${INK[text]};--veil:${INK[text === "light" ? "dark" : "light"]};--veil-opacity:${veil};--shot-color:${color}`;
+const look = ({ text, color }: Look) => `--ink:${INK[text]};--shot-color:${color}`;
 
 export function Background({ shot }: { shot: Shot }) {
   const src = (width: number) => `/backgrounds/${shot.id}-${width}.webp`;
@@ -29,6 +29,7 @@ export function Background({ shot }: { shot: Shot }) {
         alt=""
         fetchPriority="high"
       />
+      <AdaptiveInk shotId={shot.id} />
       {shot.kind === "video" ? <BackgroundVideo src={`/backgrounds/${shot.id}.mp4`} /> : null}
     </div>
   );

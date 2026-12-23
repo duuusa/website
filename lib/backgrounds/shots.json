@@ -10,12 +10,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.32,
         "color": "#66707a"
       },
       "wide": {
         "text": "light",
-        "veil": 0.27,
         "color": "#2e3035"
       }
     },
@@ -34,12 +32,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.48,
         "color": "#7d7463"
       },
       "wide": {
         "text": "light",
-        "veil": 0.46,
         "color": "#8a7765"
       }
     },
@@ -57,12 +53,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.54,
         "color": "#453c38"
       },
       "wide": {
         "text": "light",
-        "veil": 0.56,
         "color": "#625c4e"
       }
     },
@@ -82,12 +76,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.35,
         "color": "#5b5143"
       },
       "wide": {
         "text": "light",
-        "veil": 0.37,
         "color": "#665645"
       }
     },
@@ -105,12 +97,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.52,
         "color": "#857a67"
       },
       "wide": {
         "text": "light",
-        "veil": 0.32,
         "color": "#4b4647"
       }
     },
@@ -129,12 +119,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.41,
         "color": "#724617"
       },
       "wide": {
         "text": "light",
-        "veil": 0.4,
         "color": "#664118"
       }
     },
@@ -152,12 +140,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.53,
         "color": "#567291"
       },
       "wide": {
         "text": "dark",
-        "veil": 0.54,
         "color": "#6e7d8c"
       }
     },
@@ -176,12 +162,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.34,
         "color": "#30271b"
       },
       "wide": {
         "text": "light",
-        "veil": 0.35,
         "color": "#472d0e"
       }
     },
@@ -199,12 +183,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.38,
         "color": "#685647"
       },
       "wide": {
         "text": "light",
-        "veil": 0.35,
         "color": "#594c40"
       }
     },
@@ -223,12 +205,10 @@
     "looks": {
       "phone": {
         "text": "dark",
-        "veil": 0.56,
         "color": "#787573"
       },
       "wide": {
         "text": "dark",
-        "veil": 0.47,
         "color": "#a8887e"
       }
     },
@@ -246,12 +226,10 @@
     "looks": {
       "phone": {
         "text": "dark",
-        "veil": 0.58,
         "color": "#82837c"
       },
       "wide": {
         "text": "light",
-        "veil": 0.46,
         "color": "#7f7060"
       }
     },
@@ -270,12 +248,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.41,
         "color": "#48443f"
       },
       "wide": {
         "text": "light",
-        "veil": 0.35,
         "color": "#646463"
       }
     },
@@ -293,12 +269,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.44,
         "color": "#3e3f43"
       },
       "wide": {
         "text": "light",
-        "veil": 0.53,
         "color": "#4c4f52"
       }
     },
@@ -317,12 +291,10 @@
     "looks": {
       "phone": {
         "text": "dark",
-        "veil": 0.55,
         "color": "#777f81"
       },
       "wide": {
         "text": "light",
-        "veil": 0.55,
         "color": "#787d7f"
       }
     },
@@ -340,12 +312,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.58,
         "color": "#373638"
       },
       "wide": {
         "text": "light",
-        "veil": 0.56,
         "color": "#39383c"
       }
     },
@@ -364,12 +334,10 @@
     "looks": {
       "phone": {
         "text": "light",
-        "veil": 0.52,
         "color": "#403733"
       },
       "wide": {
         "text": "light",
-        "veil": 0.52,
         "color": "#5c4335"
       }
     },
