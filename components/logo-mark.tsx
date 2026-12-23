@@ -46,7 +46,7 @@ export function LogoMark({ alt, locale }: LogoMarkProps) {
         width={150}
         height={64}
         className="h-16 w-[150px] object-contain object-left object-bottom dark:invert"
-        priority
+        preload
         unoptimized
       />
     </button>
