@@ -35,13 +35,13 @@ export default async function Home({
         <header className="flex flex-col gap-2.5">
           <LogoMark alt={t.home.logoAlt} locale={typedLocale} />
           <h1
-            className="reveal-item font-serif text-2xl font-medium leading-tight tracking-[-0.01em] text-black dark:text-white"
+            className="reveal-item text-[22px] font-semibold leading-tight tracking-[-0.025em] text-black dark:text-white"
             style={enterDelay(0)}
           >
             {t.home.name}
           </h1>
           <p
-            className="reveal-item font-serif text-[17px] text-black/60 dark:text-white/60"
+            className="reveal-item text-base tracking-[-0.01em] text-black/60 dark:text-white/60"
             style={enterDelay(50)}
           >
             {t.home.location}
@@ -52,7 +52,7 @@ export default async function Home({
           {t.home.bio.map((paragraph, index) => (
             <p
               key={paragraph.slice(0, 24)}
-              className="reveal-item font-serif text-[19px] leading-[1.72] tracking-[0] text-[#101828] dark:text-[#e8e8ea]"
+              className="reveal-item text-[17px] leading-[1.7] tracking-[-0.011em] text-[#101828] dark:text-[#e8e8ea]"
               style={enterDelay(100 + index * 60)}
             >
               <RichText text={paragraph} locale={typedLocale} />

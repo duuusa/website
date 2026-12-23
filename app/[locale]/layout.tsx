@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Newsreader, Noto_Sans_JP, Noto_Sans_SC } from "next/font/google";
+import { Inter, Noto_Sans_JP, Noto_Sans_SC } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { htmlLang, isLocale, locales, type Locale } from "@/lib/i18n/config";
@@ -20,23 +20,16 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-serif",
-});
-
 const notoJP = Noto_Sans_JP({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-noto-jp",
 });
 
 const notoSC = Noto_Sans_SC({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-noto-sc",
 });
@@ -79,13 +72,6 @@ export default async function LocaleLayout({
   const typedLocale = locale as Locale;
   const jsonLd = buildPersonJsonLd(typedLocale);
 
-  const fontClass =
-    typedLocale === "ja"
-      ? notoJP.className
-      : typedLocale === "zh"
-        ? notoSC.className
-        : inter.className;
-
   return (
     <html lang={htmlLang[typedLocale]} suppressHydrationWarning>
       <head>
@@ -96,7 +82,7 @@ export default async function LocaleLayout({
         </noscript>
       </head>
       <body
-        className={`${inter.variable} ${newsreader.variable} ${notoJP.variable} ${notoSC.variable} ${fontClass} antialiased`}
+        className={`${inter.variable} ${notoJP.variable} ${notoSC.variable} antialiased`}
       >
         <script
           type="application/ld+json"
