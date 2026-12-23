@@ -12,7 +12,9 @@ export function LogoMark({ alt }: LogoMarkProps) {
       data-logo-mark
       className="relative block h-16 w-[150px] shrink-0"
     >
-      <Signature className="block h-16 w-[150px] text-[#171717] dark:text-[#e8e8e8]" />
+      <span data-word="" className="block text-[#171717] dark:text-[#e8e8e8]">
+        <Signature className="block h-16 w-[150px]" />
+      </span>
     </div>
   );
 }

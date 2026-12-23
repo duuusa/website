@@ -25,6 +25,21 @@ Personal landing page for [Clément Duvivier](https://www.clementduvivier.com).
 - `tailwindcss`, `@tailwindcss/postcss`, `postcss` — styling
 - `typescript`, `@types/node`, `@types/react`, `@types/react-dom` — types
 - `eslint`, `eslint-config-next` — linting
+- `sharp` — preparing the weekly backgrounds
+
+## Weekly background
+
+The home page shows one photo or video per week, set in `lib/backgrounds/shots.json`. Each shot first appears on its `from` Monday (Paris time); with nothing newer, the set starts over, one shot per week. With no shots, the page keeps its plain background.
+
+```bash
+pnpm background photo.jpg                     # next free week
+pnpm background clip.mov --from 2027-01-04    # a given week
+pnpm background photo.jpg --focus "50% 30%"   # what to keep in view when cropped
+```
+
+The script resizes the file, removes its metadata (location included) and picks a starting text colour. In the browser, `AdaptiveInk` then turns each word black or white depending on what is behind it, following the video. Videos need `ffmpeg`: they lose their sound, are capped at 60 s, and their end fades into their start so they loop smoothly.
+
+Outside production, buttons at the bottom of the page switch between shots. Shots marked `test` never show in production.
 
 ## Hosting
 

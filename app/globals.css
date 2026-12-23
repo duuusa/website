@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Over a weekly shot, whose text colour (--ink) replaces the light/dark palette.
+   `:is` gives it the specificity to win over `dark:`. */
+@custom-variant photo (&:is([data-photo], [data-photo] *));
+
 @layer base {
   *,
   ::after,
@@ -91,6 +95,57 @@
     animation-delay: var(--enter-delay, 0ms);
   }
 
+  /* === Weekly background: a photo or a video filling the screen ============= */
+  .background {
+    position: fixed;
+    inset: 0;
+    /* Stays put when the mobile address bar folds. */
+    height: 100lvh;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--shot-color);
+  }
+  .background img,
+  .background video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--shot-focus);
+  }
+  .background-preview {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    right: 8px;
+    left: 8px;
+    z-index: 1;
+    display: flex;
+    width: fit-content;
+    max-width: calc(100vw - 16px);
+    margin-inline: auto;
+    overflow-x: auto;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.75);
+    padding: 4px;
+  }
+  .background-preview--style {
+    bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+  .background-preview button {
+    flex-shrink: 0;
+    border-radius: 999px;
+    padding: 8px 9px;
+    font-size: 11px;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .background-preview button[aria-pressed="true"] {
+    background: #ffffff;
+    color: #000000;
+  }
+
   /* === Splash intro: signature drawn on first visit per session ============= */
   .splash-intro {
     position: fixed;
@@ -148,6 +203,20 @@
     animation-timing-function: ease-out;
   }
 
+  /* The signature lands on the weekly shot: take the logo's colour. */
+  .splash-intro__signature svg {
+    transition: color 350ms ease;
+  }
+  html:has([data-photo]) .splash-intro--moving svg {
+    color: var(--ink);
+  }
+  html[data-logo-tone="light"] {
+    --ink: #ffffff;
+  }
+  html[data-logo-tone="dark"] {
+    --ink: #000000;
+  }
+
   html.splash-skip .splash-intro {
     display: none;
   }
@@ -200,5 +269,62 @@
     opacity: 1;
     transform: translateY(0);
     filter: blur(0);
+  }
+}
+
+/* Glass text over a shot: see-through letters, black or white word by word
+   (data-word, set by AdaptiveInk) depending on what is behind each one. */
+@utility glass-text {
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+[data-photo] [data-word] {
+  transition: color 250ms ease;
+}
+[data-photo] [data-word="light"] {
+  --ink: #ffffff;
+  color: rgb(255 255 255 / 0.92);
+}
+[data-photo] [data-word="dark"] {
+  --ink: #000000;
+  color: rgb(0 0 0 / 0.86);
+}
+
+/* A faint edge that hugs the letters where the shot is busy. */
+[data-photo="letters"] [data-word="light"] {
+  text-shadow: 0 0 7px rgb(0 0 0 / 0.5);
+}
+[data-photo="letters"] [data-word="dark"] {
+  text-shadow: 0 0 7px rgb(255 255 255 / 0.4);
+}
+
+/* The alternative: the text sits on a sheet of glass. */
+@utility glass-panel {
+  position: relative;
+  isolation: isolate;
+
+  [data-photo="panel"] &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -20px -8px;
+    border-radius: 32px;
+    -webkit-backdrop-filter: blur(14px) saturate(1.7) brightness(0.57);
+    backdrop-filter: blur(14px) saturate(1.7) brightness(0.57);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.45),
+      inset 0 0 0 1px rgb(255 255 255 / 0.14),
+      inset 0 -12px 24px -12px rgb(255 255 255 / 0.12),
+      0 16px 48px rgb(0 0 0 / 0.18);
+  }
+  [data-photo="panel"][data-tone="dark"] &::before {
+    background: rgb(255 255 255 / 0.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.7) brightness(1.15);
+    backdrop-filter: blur(14px) saturate(1.7) brightness(1.15);
+  }
+  @media (min-width: 700px) {
+    [data-photo="panel"] &::before {
+      inset: -40px -48px;
+      border-radius: 44px;
+    }
   }
 }
