@@ -33,7 +33,7 @@ export default async function Home({
         className="flex w-full max-w-[600px] flex-col gap-[25px]"
       >
         <header className="flex flex-col gap-2.5">
-          <LogoMark alt={t.home.logoAlt} locale={typedLocale} />
+          <LogoMark alt={t.home.logoAlt} />
           <h1
             className="reveal-item text-[22px] font-semibold leading-tight tracking-[-0.025em] text-black dark:text-white"
             style={enterDelay(0)}

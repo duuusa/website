@@ -16,23 +16,6 @@ export type Dictionary = {
       linkedin: string;
     };
   };
-  thanks: {
-    metaTitle: string;
-    metaDescription: string;
-    found: string;
-    title: string;
-    intro: string;
-    stackTitle: string;
-    stack: { label: string; value: string }[];
-    credits: {
-      title: string;
-      items: { name: string; note: string }[];
-    }[];
-    backHome: string;
-    linkedin: string;
-    resume: string;
-    logoTip: string;
-  };
 };
 
 const en: Dictionary = {
@@ -62,47 +45,6 @@ const en: Dictionary = {
       resume: "Resume",
       linkedin: "LinkedIn",
     },
-  },
-  thanks: {
-    metaTitle: "Thanks — Clément Duvivier",
-    metaDescription: "Credits and notes about this website.",
-    found: "You found the secret page.",
-    title: "Thanks",
-    intro:
-      "A small corner of the internet — made slowly, mostly by hand, and deployed from Paris.",
-    stackTitle: "Stack",
-    stack: [
-      { label: "Framework", value: "Next.js 16" },
-      { label: "UI", value: "React 19" },
-      { label: "Styling", value: "Tailwind CSS 4" },
-      { label: "Language", value: "TypeScript" },
-      { label: "Hosting", value: "Vercel" },
-      { label: "Analytics", value: "Vercel Speed Insights" },
-    ],
-    credits: [
-      {
-        title: "Design inspiration",
-        items: [
-          {
-            name: "Emmanuel Hong",
-            note: "Minimal, editorial personal site.",
-          },
-        ],
-      },
-      {
-        title: "Built by",
-        items: [
-          {
-            name: "Clément Duvivier",
-            note: "Design, code, and content.",
-          },
-        ],
-      },
-    ],
-    backHome: "← Back home",
-    linkedin: "LinkedIn",
-    resume: "Resume",
-    logoTip: "Tip: you got here by clicking the logo five times.",
   },
 };
 
@@ -134,47 +76,6 @@ const fr: Dictionary = {
       linkedin: "LinkedIn",
     },
   },
-  thanks: {
-    metaTitle: "Thanks — Clément Duvivier",
-    metaDescription: "Crédits et notes sur ce site.",
-    found: "Vous avez trouvé la page secrète.",
-    title: "Thanks",
-    intro:
-      "Un petit coin d’internet — fait lentement, presque entièrement à la main, et publié depuis Paris.",
-    stackTitle: "Stack",
-    stack: [
-      { label: "Framework", value: "Next.js 16" },
-      { label: "UI", value: "React 19" },
-      { label: "Styles", value: "Tailwind CSS 4" },
-      { label: "Langage", value: "TypeScript" },
-      { label: "Hébergement", value: "Vercel" },
-      { label: "Analytics", value: "Vercel Speed Insights" },
-    ],
-    credits: [
-      {
-        title: "Inspiration design",
-        items: [
-          {
-            name: "Emmanuel Hong",
-            note: "Site personnel minimal et éditorial.",
-          },
-        ],
-      },
-      {
-        title: "Réalisé par",
-        items: [
-          {
-            name: "Clément Duvivier",
-            note: "Design, code et contenu.",
-          },
-        ],
-      },
-    ],
-    backHome: "← Retour",
-    linkedin: "LinkedIn",
-    resume: "CV",
-    logoTip: "Astuce : vous êtes arrivé ici en cliquant 5 fois sur le logo.",
-  },
 };
 
 const ja: Dictionary = {
@@ -205,47 +106,6 @@ const ja: Dictionary = {
       linkedin: "LinkedIn",
     },
   },
-  thanks: {
-    metaTitle: "Thanks — Clément Duvivier",
-    metaDescription: "このウェブサイトに関するクレジットとメモ。",
-    found: "秘密のページを見つけました。",
-    title: "Thanks",
-    intro:
-      "インターネットの小さな一角 — ゆっくりと、ほとんど手作りで、パリから公開しています。",
-    stackTitle: "スタック",
-    stack: [
-      { label: "フレームワーク", value: "Next.js 16" },
-      { label: "UI", value: "React 19" },
-      { label: "スタイリング", value: "Tailwind CSS 4" },
-      { label: "言語", value: "TypeScript" },
-      { label: "ホスティング", value: "Vercel" },
-      { label: "分析", value: "Vercel Speed Insights" },
-    ],
-    credits: [
-      {
-        title: "デザインの参考",
-        items: [
-          {
-            name: "Emmanuel Hong",
-            note: "ミニマルで編集的な個人サイト。",
-          },
-        ],
-      },
-      {
-        title: "制作",
-        items: [
-          {
-            name: "Clément Duvivier",
-            note: "デザイン、コード、コンテンツ。",
-          },
-        ],
-      },
-    ],
-    backHome: "← ホームへ",
-    linkedin: "LinkedIn",
-    resume: "履歴書",
-    logoTip: "ヒント：ロゴを5回クリックするとここに来られます。",
-  },
 };
 
 const zh: Dictionary = {
@@ -275,46 +135,6 @@ const zh: Dictionary = {
       resume: "简历",
       linkedin: "LinkedIn",
     },
-  },
-  thanks: {
-    metaTitle: "Thanks — Clément Duvivier",
-    metaDescription: "关于本网站的致谢与说明。",
-    found: "你找到了隐藏页面。",
-    title: "Thanks",
-    intro: "互联网中的一小块角落——慢慢制作，几乎全手工，从巴黎发布。",
-    stackTitle: "技术栈",
-    stack: [
-      { label: "框架", value: "Next.js 16" },
-      { label: "UI", value: "React 19" },
-      { label: "样式", value: "Tailwind CSS 4" },
-      { label: "语言", value: "TypeScript" },
-      { label: "托管", value: "Vercel" },
-      { label: "分析", value: "Vercel Speed Insights" },
-    ],
-    credits: [
-      {
-        title: "设计灵感",
-        items: [
-          {
-            name: "Emmanuel Hong",
-            note: "极简、编辑风格的个人网站。",
-          },
-        ],
-      },
-      {
-        title: "制作",
-        items: [
-          {
-            name: "Clément Duvivier",
-            note: "设计、代码与内容。",
-          },
-        ],
-      },
-    ],
-    backHome: "← 返回首页",
-    linkedin: "LinkedIn",
-    resume: "简历",
-    logoTip: "提示：连续点击标志 5 次即可到达此页。",
   },
 };
 
