@@ -1,0 +1,62 @@
+[
+  {
+    "id": "test-photo-portrait",
+    "kind": "photo",
+    "width": 2000,
+    "height": 3000,
+    "widths": [
+      1080,
+      1920,
+      2000
+    ],
+    "color": "#51575b",
+    "scrim": 0.61,
+    "focus": "50% 50%",
+    "from": "2026-12-21",
+    "test": true
+  },
+  {
+    "id": "test-photo-paysage",
+    "kind": "photo",
+    "width": 3000,
+    "height": 2000,
+    "widths": [
+      1080,
+      1920,
+      2880
+    ],
+    "color": "#332527",
+    "scrim": 0.59,
+    "focus": "50% 50%",
+    "from": "2026-12-21",
+    "test": true
+  },
+  {
+    "id": "test-video-portrait",
+    "kind": "video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      1080
+    ],
+    "color": "#25292a",
+    "scrim": 0.6,
+    "focus": "50% 50%",
+    "from": "2026-12-21",
+    "test": true
+  },
+  {
+    "id": "test-video-paysage",
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      1920
+    ],
+    "color": "#24292b",
+    "scrim": 0.6,
+    "focus": "50% 50%",
+    "from": "2026-12-21",
+    "test": true
+  }
+]

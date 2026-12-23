@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Over a weekly shot (data-photo) the dark palette applies whatever the system
+   theme, and `photo:` adjusts what still needs it. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    @slot;
+  }
+  &:where([data-photo], [data-photo] *) {
+    @slot;
+  }
+}
+@custom-variant photo (&:where([data-photo], [data-photo] *));
+
 @layer base {
   *,
   ::after,
@@ -100,6 +112,74 @@
     animation-delay: var(--enter-delay, 0ms);
   }
 
+  /* === Weekly background: a photo or a video filling the screen ============= */
+  .background {
+    position: fixed;
+    inset: 0;
+    /* Stays put when the mobile address bar folds. */
+    height: 100lvh;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--shot-color);
+  }
+  .background img,
+  .background video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--shot-focus);
+  }
+  .background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / var(--shot-scrim));
+  }
+  /* With room around the text, keep the full strength behind it only and let
+     the shot get its own light back towards the edges. */
+  @media (min-width: 1100px) and (min-height: 700px) {
+    .background::after {
+      background: radial-gradient(
+        1250px 950px at center,
+        rgb(0 0 0 / var(--shot-scrim)) 36%,
+        rgb(0 0 0 / calc(var(--shot-scrim) * 0.93)) 48%,
+        rgb(0 0 0 / calc(var(--shot-scrim) * 0.75)) 66%,
+        rgb(0 0 0 / calc(var(--shot-scrim) * 0.57)) 84%,
+        rgb(0 0 0 / calc(var(--shot-scrim) * 0.5)) 100%
+      );
+    }
+  }
+
+  .background-preview {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    right: 8px;
+    left: 8px;
+    z-index: 1;
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    overflow-x: auto;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.75);
+    padding: 4px;
+  }
+  .background-preview button {
+    flex-shrink: 0;
+    border-radius: 999px;
+    padding: 8px 9px;
+    font-size: 11px;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .background-preview button[aria-pressed="true"] {
+    background: #ffffff;
+    color: #000000;
+  }
+
   /* === Splash intro: signature drawn on first visit per session ============= */
   .splash-intro {
     position: fixed;
@@ -155,6 +235,14 @@
     animation-duration: 300ms;
     animation-delay: 1820ms;
     animation-timing-function: ease-out;
+  }
+
+  /* The signature lands on the weekly shot: take the logo's light colour. */
+  .splash-intro__signature svg {
+    transition: color 350ms ease;
+  }
+  html:has([data-photo]) .splash-intro--moving svg {
+    color: #e8e8e8;
   }
 
   html.splash-skip .splash-intro {
