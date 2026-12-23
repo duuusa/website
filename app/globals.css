@@ -80,7 +80,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fade-in-up,
     .reveal-item {
       animation: none !important;
       opacity: 1 !important;
@@ -91,14 +90,6 @@
 }
 
 @layer utilities {
-  .fade-in-up {
-    opacity: 0;
-    transform: translateY(12px);
-    filter: blur(4px);
-    animation: fade-in-up 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    will-change: opacity, transform, filter;
-  }
-
   /* === Content entrance: items rise + sharpen, staggered, once the splash
      signature leaves the centre (html.content-in is toggled by the splash / skip script). === */
   .reveal-item {
@@ -219,7 +210,7 @@
     height: 100%;
     overflow: visible;
   }
-  /* Pages without a logo slot (thanks) have nowhere to land: just fade out. */
+  /* Pages without a logo slot (404) have nowhere to land: just fade out. */
   .splash-intro--fading .splash-intro__signature {
     opacity: 0;
   }
@@ -282,22 +273,6 @@
   18% { opacity: 0.95; }
   45% { opacity: 0.3; }
   100% { opacity: 0; }
-}
-
-@keyframes fade-in-up {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-    filter: blur(4px);
-  }
-  60% {
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
 }
 
 @keyframes content-rise {

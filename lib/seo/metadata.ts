@@ -70,16 +70,3 @@ export function buildPageMetadata(locale: Locale, path: string = "/"): Metadata 
     },
   };
 }
-
-export function buildThanksMetadata(locale: Locale): Metadata {
-  const dictionary = getDictionary(locale);
-
-  return {
-    title: dictionary.thanks.metaTitle,
-    description: dictionary.thanks.metaDescription,
-    robots: {
-      index: false,
-      follow: false,
-    },
-  };
-}
