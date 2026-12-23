@@ -35,16 +35,16 @@ export default async function Home({
         <header className="flex flex-col gap-2.5">
           <LogoMark alt={t.home.logoAlt} locale={typedLocale} />
           <h1
-            className="reveal-item text-base font-medium tracking-[-0.05em] text-black dark:text-white"
+            className="reveal-item font-serif text-2xl font-medium leading-tight tracking-[-0.01em] text-black dark:text-white"
             style={enterDelay(0)}
           >
             {t.home.name}
           </h1>
           <p
-            className="reveal-item text-base tracking-[-0.05em] text-black/50 dark:text-white/50"
-            style={enterDelay(90)}
+            className="reveal-item font-serif text-[17px] text-black/60 dark:text-white/60"
+            style={enterDelay(50)}
           >
-            <RichText text={t.home.location} locale={typedLocale} />
+            {t.home.location}
           </p>
         </header>
 
@@ -53,14 +53,14 @@ export default async function Home({
             <p
               key={paragraph.slice(0, 24)}
               className="reveal-item font-serif text-[19px] leading-[1.72] tracking-[0] text-[#101828] dark:text-[#e8e8ea]"
-              style={enterDelay(200 + index * 120)}
+              style={enterDelay(100 + index * 60)}
             >
               <RichText text={paragraph} locale={typedLocale} />
             </p>
           ))}
         </div>
 
-        <footer className="reveal-item" style={enterDelay(460)}>
+        <footer className="reveal-item" style={enterDelay(230)}>
           <LocaleSwitcher currentLocale={typedLocale} pathname="/" />
         </footer>
       </section>

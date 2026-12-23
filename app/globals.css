@@ -66,10 +66,6 @@
       transform: none !important;
       filter: none !important;
     }
-    .kw__text,
-    .kw__glyph {
-      transition: none !important;
-    }
   }
 }
 
@@ -83,7 +79,7 @@
   }
 
   /* === Content entrance: items rise + sharpen, staggered, once the splash
-     has settled (html.content-in is toggled by the splash / skip script). === */
+     signature leaves the centre (html.content-in is toggled by the splash / skip script). === */
   .reveal-item {
     opacity: 0;
     transform: translateY(16px);
@@ -91,75 +87,65 @@
     will-change: opacity, transform, filter;
   }
   html.content-in .reveal-item {
-    animation: content-rise 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: content-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--enter-delay, 0ms);
   }
 
-  /* === Splash intro: signature reveal on first visit per session ============ */
+  /* === Splash intro: signature drawn on first visit per session ============= */
   .splash-intro {
     position: fixed;
     inset: 0;
     z-index: 9999;
     background-color: #ffffff;
+    color: #171717;
     display: flex;
     align-items: center;
     justify-content: center;
-    pointer-events: none;
-    /* The white field only fades AFTER the signature has settled into its
-       slot, so the page is never revealed under a full-size signature. */
-    transition: background-color 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    /* Catches the tap that skips the intro, so it can't hit a hidden link. */
+    cursor: pointer;
+    transition: background-color 350ms ease;
   }
   @media (prefers-color-scheme: dark) {
     .splash-intro {
       background-color: #0b0b0d;
+      color: #e8e8e8;
     }
   }
-  .splash-intro--reveal {
+  .splash-intro--moving {
     background-color: transparent;
   }
 
-  /* The signature is the raster-inside-SVG logo, revealed left-to-right by
-     animating a CSS mask. Effect feels like ink being drawn across the line.
-     On exit it transforms onto the real logo's position (a "magic move"). */
   .splash-intro__signature {
     width: min(58vw, 320px);
     aspect-ratio: 150 / 64;
-    background-image: url("/logo.svg");
-    background-size: contain;
-    background-position: center bottom;
-    background-repeat: no-repeat;
     transform-origin: 0 0;
-    /* A soft-edged band masks the signature; sweeping its position left→right
-       reveals the ink progressively, evenly across the whole draw. */
-    -webkit-mask-image: linear-gradient(
-      to right,
-      #000 0%,
-      #000 42%,
-      transparent 58%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      #000 0%,
-      #000 42%,
-      transparent 58%,
-      transparent 100%
-    );
-    -webkit-mask-size: 250% 100%;
-    mask-size: 250% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-    animation: splash-draw 2200ms cubic-bezier(0.37, 0, 0.63, 1) forwards;
-    transition: transform 950ms cubic-bezier(0.65, 0, 0.35, 1);
-    will-change: mask-position, transform;
+    transition:
+      transform 850ms cubic-bezier(0.65, 0, 0.2, 1),
+      opacity 350ms ease;
+    will-change: transform;
   }
-  /* The signature ink is black; invert it to white on a dark field. */
-  @media (prefers-color-scheme: dark) {
-    .splash-intro__signature {
-      filter: invert(1);
-    }
+  .splash-intro__signature svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* Pages without a logo slot (thanks) have nowhere to land: just fade out. */
+  .splash-intro--fading .splash-intro__signature {
+    opacity: 0;
+  }
+
+  /* Each path is normalised to a length of 100. The bar of the "t" comes last,
+     after a short pen lift. */
+  .splash-intro .signature__word,
+  .splash-intro .signature__bar {
+    stroke-dasharray: 100 110;
+    animation: signature-draw 1700ms cubic-bezier(0.4, 0, 0.4, 1) both;
+  }
+  .splash-intro .signature__bar {
+    animation-duration: 300ms;
+    animation-delay: 1820ms;
+    animation-timing-function: ease-out;
   }
 
   html.splash-skip .splash-intro {
@@ -173,133 +159,23 @@
     opacity: 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .splash-intro {
-      transition: none;
-    }
-    .splash-intro__signature {
-      animation: none;
-      transition: none;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-  }
-
-  /* === Editorial keyword treatment (Los Feliz Engineering inspired) =========
-     Muted words trailed by a small monochrome glyph; a few strong words sit in
-     a soft highlight; one word is set in a script italic. Static by default,
-     with only a gentle darkening on hover. */
   .font-serif {
     font-family: var(--font-serif), Georgia, "Times New Roman", serif;
   }
-
-  .kw {
-    white-space: nowrap;
-    color: rgba(16, 24, 40, 0.42);
-  }
-  .kw__text {
-    transition: color 260ms ease, background-color 260ms ease;
-  }
-  .kw__glyph {
-    display: inline-block;
-    margin-left: 0.22em;
-    font-size: 0.78em;
-    color: rgba(16, 24, 40, 0.4);
-    vertical-align: 0.04em;
-    transition:
-      color 260ms ease,
-      transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  /* strong: bold, near-black, soft highlight box behind the word */
-  .kw--strong .kw__text {
-    color: #0a0a0a;
-    font-weight: 600;
-    background: rgba(16, 24, 40, 0.06);
-    border-radius: 5px;
-    padding: 0.02em 0.28em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-  .kw--link {
-    cursor: pointer;
-  }
-  .kw--link .kw__text {
-    background: rgba(16, 24, 40, 0.09);
-  }
-
-  /* script: a flourish word set in italic serif */
-  .kw--script {
-    color: rgba(16, 24, 40, 0.55);
-  }
-  .kw--script .kw__text {
-    font-family: var(--font-serif), Georgia, serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 1.06em;
-    letter-spacing: 0.01em;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .kw:hover .kw__text {
-      color: #0a0a0a;
-    }
-    .kw:hover .kw__glyph {
-      color: rgba(16, 24, 40, 0.78);
-      transform: translateY(-1px) rotate(8deg);
-    }
-    .kw--strong:hover .kw__text {
-      background: rgba(16, 24, 40, 0.1);
-    }
-    .kw--link:hover .kw__text {
-      background: rgba(16, 24, 40, 0.14);
-    }
-  }
-
-  /* Dark mode: lift the muted greys onto a dark field and lighten the pills. */
-  @media (prefers-color-scheme: dark) {
-    .kw {
-      color: rgba(232, 232, 234, 0.5);
-    }
-    .kw__glyph {
-      color: rgba(232, 232, 234, 0.45);
-    }
-    .kw--strong .kw__text {
-      color: #f5f5f7;
-      background: rgba(255, 255, 255, 0.1);
-    }
-    .kw--link .kw__text {
-      background: rgba(255, 255, 255, 0.13);
-    }
-    .kw--script {
-      color: rgba(232, 232, 234, 0.62);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .kw:hover .kw__text {
-        color: #ffffff;
-      }
-      .kw:hover .kw__glyph {
-        color: rgba(232, 232, 234, 0.85);
-      }
-      .kw--strong:hover .kw__text {
-        background: rgba(255, 255, 255, 0.16);
-      }
-      .kw--link:hover .kw__text {
-        background: rgba(255, 255, 255, 0.2);
-      }
-    }
-  }
 }
 
-@keyframes splash-draw {
-  from {
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
+/* Hidden at the very start: a round cap would otherwise show as a dot. */
+@keyframes signature-draw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
   }
-  to {
-    -webkit-mask-position: 0% 0;
-    mask-position: 0% 0;
+  1% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 

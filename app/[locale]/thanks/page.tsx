@@ -36,7 +36,7 @@ export default async function ThanksPage({
     <div className="min-h-screen bg-white text-black dark:bg-[#0b0b0d] dark:text-white">
       <div className="mx-auto flex min-h-screen w-full max-w-xl flex-col justify-center px-6 py-16">
         <FadeIn>
-          <p className="text-sm tracking-[-0.05em] text-black/40 dark:text-white/40">
+          <p className="text-sm tracking-[-0.05em] text-black/60 dark:text-white/60">
             {t.thanks.found}
           </p>
           <h1 className="mt-3 text-2xl font-medium tracking-[-0.05em] text-black dark:text-white">
@@ -52,7 +52,7 @@ export default async function ThanksPage({
 
         <FadeIn delayMs={280}>
           <section className="mt-10">
-            <h2 className="text-sm font-medium tracking-[-0.05em] text-black/50 dark:text-white/50">
+            <h2 className="text-sm font-medium tracking-[-0.05em] text-black/60 dark:text-white/60">
               {t.thanks.stackTitle}
             </h2>
             <ul className="mt-4 space-y-2">
@@ -61,7 +61,7 @@ export default async function ThanksPage({
                   key={item.label}
                   className="flex justify-between gap-6 text-sm tracking-[-0.01em] text-[#101828] dark:text-[#e8e8ea]"
                 >
-                  <span className="text-black/45 dark:text-white/45">{item.label}</span>
+                  <span className="text-black/60 dark:text-white/60">{item.label}</span>
                   <span>{item.value}</span>
                 </li>
               ))}
@@ -73,7 +73,7 @@ export default async function ThanksPage({
           {t.thanks.credits.map((group, groupIndex) => (
             <FadeIn key={group.title} delayMs={400 + groupIndex * 120}>
               <section>
-                <h2 className="text-sm font-medium tracking-[-0.05em] text-black/50 dark:text-white/50">
+                <h2 className="text-sm font-medium tracking-[-0.05em] text-black/60 dark:text-white/60">
                   {group.title}
                 </h2>
                 <ul className="mt-4 space-y-3">
@@ -96,7 +96,7 @@ export default async function ThanksPage({
                           {item.name}
                         </Link>
                       )}
-                      <p className="mt-1 text-sm text-black/45 dark:text-white/45">{item.note}</p>
+                      <p className="mt-1 text-sm text-black/60 dark:text-white/60">{item.note}</p>
                     </li>
                   ))}
                 </ul>
@@ -106,13 +106,13 @@ export default async function ThanksPage({
         </section>
 
         <FadeIn delayMs={640}>
-          <footer className="mt-12 text-sm tracking-[-0.01em] text-black/45 dark:text-white/45">
+          <footer className="mt-12 text-sm tracking-[-0.01em] text-black/60 dark:text-white/60">
             <Link href={`/${locale}`} className="hover:text-black dark:hover:text-white">
               {t.thanks.backHome}
             </Link>
           </footer>
-          <p className="mt-6 text-xs text-black/35 dark:text-white/35">{t.thanks.logoTip}</p>
-          <p className="mt-4 text-xs text-black/35 dark:text-white/35">
+          <p className="mt-6 text-xs text-black/60 dark:text-white/60">{t.thanks.logoTip}</p>
+          <p className="mt-4 text-xs text-black/60 dark:text-white/60">
             © {new Date().getFullYear()} Clément Duvivier
           </p>
         </FadeIn>

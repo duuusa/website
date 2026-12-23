@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    // The only image is an SVG served as is, so keep the optimizer disabled.
+    // The site serves no optimized images, so keep the optimizer disabled.
     unoptimized: true,
   },
   async headers() {

@@ -127,7 +127,7 @@ const fr: Dictionary = {
     location: "Paris, France",
     bio: [
       "J’ai toujours été fasciné par l’informatique en général. J’ai commencé mes études par du développement web et c’est au cours de mes premières expériences que je me suis découvert une passion pour le monde du produit. J’ai donc terminé mon parcours scolaire par un Master en Product Management à HETIC pour lequel j’ai obtenu mon diplôme en fin d’année 2025.",
-      "Actuellement Product Owner chez Dipeeo, développeur & designer freelance mais aussi photographe amateur..",
+      "Actuellement Product Owner chez Dipeeo, développeur & designer freelance mais aussi photographe amateur.",
     ],
     links: {
       resume: "CV",
