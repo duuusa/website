@@ -3,10 +3,10 @@
 import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Signature } from "@/components/signature";
 
-// The drawing itself (about 1.2 s) is timed in CSS, see .signature__word/__bar.
-const MOVE_MS = 600;
+// The drawing itself (about 2.1 s) is timed in CSS, see .signature__word/__bar.
+const MOVE_MS = 850;
 // The content starts rising while the signature is still on its way.
-const CONTENT_DELAY_MS = 300;
+const CONTENT_DELAY_MS = 420;
 
 // Switching language remounts <html> without its classes, so remember here that
 // the intro is over instead of playing it again.
